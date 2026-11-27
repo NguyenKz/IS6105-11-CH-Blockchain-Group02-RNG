@@ -19,7 +19,7 @@ synthetic adapter, không phải bằng chứng historical attack.
 Holdout input gồm 1.000 selected contexts và 200 reserve contexts tại
 `data/holdout_1000/`; đây là source evidence (`OBSERVED`), chưa phải replay
 results. Xem [holdout README](data/holdout_1000/README.md) và chạy
-`python3 scripts/replay/verify_holdout_package.py` từ thư mục này để kiểm tra
+`python3 scripts/replay/verify_holdout_package.py` từ repository root để kiểm tra
 raw logs/checksum/split. Runner hiện tại chỉ nhận tối đa 100 context; holdout
 confirmatory replay chưa chạy.
 

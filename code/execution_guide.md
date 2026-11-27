@@ -5,7 +5,7 @@
 - Step 8–9: Revalidated trên VERY_SIMPLE_RULES method-validation fixture.
 - Pilot cũ và pre-experiment batch phải giữ nguyên.
 - Step 10: public-informed synthetic replay đã hoàn thành với 100 context và
-  2.400 observations; không chạy lại để tái tạo holdout.
+  2.400 observations; đây là batch riêng, không phải holdout.
 - Holdout input: đã có 1.000 selected contexts và 200 reserve contexts ở
   `data/holdout_1000/`. Chúng là source context/raw evidence (`OBSERVED`), chưa
   có replay observations (`REPLAYED`).
@@ -123,6 +123,16 @@ Nếu sau này triển khai, phải tách context discovery khỏi context valid
 không để outcome của validation lọt vào bước suy đoán. Hiện tại không cài model,
 không thêm dependency và không chạy bước này.
 
+## Kiểm tra holdout input (không chạy replay)
+
+Từ repository root:
+
+    python3 code/scripts/replay/verify_holdout_package.py
+
+Lệnh này kiểm tra checksum của raw block/receipt logs và package split 1.000
+selected + 200 reserve. Nó không tạo kết quả replay. Không chạy
+`run_public_informed.py --limit 1000`: runner hiện tại không hỗ trợ holdout.
+
 ## Kiểm tra trước khi báo cáo
 
 - baseline và public-informed synthetic dùng cùng workload;
@@ -134,11 +144,10 @@ không thêm dependency và không chạy bước này.
 
 ## Kiểm tra holdout input (không chạy replay)
 
-Từ repository root, chạy integrity check theo cả source manifest (raw logs và
-nguồn ban đầu) lẫn package manifest (selected/reserve split):
+Từ repository root, xác minh raw logs và package split bằng cả hai manifest:
 
     python3 code/scripts/replay/verify_holdout_package.py
 
-Kết quả này chỉ xác minh file, checksum, 1.000/200 split và receipt counts.
-Không tạo replay result. Không chạy `run_public_informed.py --limit 1000`: runner
-hiện tại không hỗ trợ holdout và chỉ nhận tối đa 100 context.
+Lệnh này chỉ kiểm tra file, checksum, split 1.000/200 và receipt counts; không
+tạo replay result. Không chạy `run_public_informed.py --limit 1000`: runner hiện
+tại chỉ nhận tối đa 100 context và không hỗ trợ holdout.

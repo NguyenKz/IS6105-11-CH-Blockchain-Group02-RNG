@@ -39,55 +39,22 @@ execution is performed and validated.
 
 - `source_manifest.json`: unchanged manifest received with the full source
   dataset, including selected and reserve block numbers and source file hashes.
-- `normalized/block_contexts.jsonl`: selected ranks 1–1,000, canonical compact
-  JSONL serialization of the selected source records. Its digest is recorded
-  in `package_manifest.json`; it is not byte-identical to the original
-  1,200-row source JSONL.
+- `normalized/block_contexts.jsonl`: selected ranks 1–1,000.
 - `reserve/block_contexts.jsonl`: ranks 1,001–1,200, kept out of the selected
   confirmatory sample.
 - `package_manifest.json`: file sizes, SHA-256 digests, counts, and source
   provenance for this split package.
-
-The raw source logs are included under `raw/blocks/` and `raw/receipts/`.
-Their file sizes and SHA-256 digests are listed in `source_manifest.json`.
-The source manifest paths are relative to the received source package root; in
-this repository, that root is this directory.
 
 ## Verify package integrity
 
 From the repository root, run:
 
 ```bash
-python3 - <<'PY'
-import hashlib
-import json
-from pathlib import Path
-
-root = Path("code/data/holdout_1000")
-source = json.loads((root / "source_manifest.json").read_text())
-for item in source["files"]:
-    path = root / item["path"]
-    data = path.read_bytes()
-    assert len(data) == item["bytes"], f"size mismatch: {item['path']}"
-    assert hashlib.sha256(data).hexdigest() == item["sha256"], f"sha256 mismatch: {item['path']}"
-
-package = json.loads((root / "package_manifest.json").read_text())
-for item in package["files"]:
-    path = root / item["path"]
-    data = path.read_bytes()
-    assert len(data) == item["bytes"], f"package size mismatch: {item['path']}"
-    assert hashlib.sha256(data).hexdigest() == item["sha256"], f"package sha256 mismatch: {item['path']}"
-
-selected = [json.loads(line) for line in (root / "normalized/block_contexts.jsonl").read_text().splitlines()]
-reserve = [json.loads(line) for line in (root / "reserve/block_contexts.jsonl").read_text().splitlines()]
-assert len(selected) == 1000 and len(reserve) == 200
-assert all(row["receipt_count"] == row["transaction_count"] and not row["receipt_failures"] for row in selected + reserve)
-print(f"source files: {len(source['files'])}; selected: {len(selected)}; reserve: {len(reserve)}; integrity: PASS")
-PY
+python3 code/scripts/replay/verify_holdout_package.py
 ```
 
-The source manifest verifies the unchanged raw block/receipt files and the
-original 1,200-row normalized file. The package manifest verifies the selected
-and reserve split. The selected JSONL is compactly reserialized, so its bytes
-are expected to differ from the original source JSONL; do not compare that
-split file directly to the source JSONL digest.
+The verifier checks raw-file sizes and SHA-256 against `source_manifest.json`,
+then checks the selected/reserve split against `package_manifest.json`. The
+selected JSONL is compactly reserialized, so its bytes differ from the original
+1,200-row source JSONL; the verifier intentionally does not compare that split
+file to the original source digest.
