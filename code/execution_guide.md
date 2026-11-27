@@ -4,8 +4,15 @@
 
 - Step 8–9: Revalidated trên VERY_SIMPLE_RULES method-validation fixture.
 - Pilot cũ và pre-experiment batch phải giữ nguyên.
-- Step 10: chưa bắt đầu.
-- Phần tiếp theo chỉ gồm public-informed synthetic rules ở quy mô nhỏ.
+- Step 10: public-informed synthetic replay đã hoàn thành với 100 context và
+  2.400 observations; không chạy lại để tái tạo holdout.
+- Holdout input: đã có 1.000 selected contexts và 200 reserve contexts ở
+  `data/holdout_1000/`. Chúng là source context/raw evidence (`OBSERVED`), chưa
+  có replay observations (`REPLAYED`).
+- Runner public-informed hiện tại chỉ đọc `data/pilot_100/` và giới hạn tối đa
+  100 context. Các lệnh bên dưới chỉ áp dụng cho smoke/batch public-informed,
+  không chạy holdout 1.000 context.
+- Step 11B confirmatory replay và participant robustness: chưa chạy.
 - Real-rule replay và rule inference là tùy chọn/future work.
 
 ## Công cụ
@@ -124,3 +131,14 @@ không thêm dependency và không chạy bước này.
 - schema validation pass;
 - pilot và pre-experiment artifacts không đổi;
 - git diff --check pass.
+
+## Kiểm tra holdout input (không chạy replay)
+
+Từ repository root, chạy integrity check theo cả source manifest (raw logs và
+nguồn ban đầu) lẫn package manifest (selected/reserve split):
+
+    python3 code/scripts/replay/verify_holdout_package.py
+
+Kết quả này chỉ xác minh file, checksum, 1.000/200 split và receipt counts.
+Không tạo replay result. Không chạy `run_public_informed.py --limit 1000`: runner
+hiện tại không hỗ trợ holdout và chỉ nhận tối đa 100 context.

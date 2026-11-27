@@ -55,7 +55,7 @@ this repository, that root is this directory.
 
 ## Verify package integrity
 
-From this directory, run:
+From the repository root, run:
 
 ```bash
 python3 - <<'PY'
@@ -63,17 +63,31 @@ import hashlib
 import json
 from pathlib import Path
 
-manifest = json.loads(Path("package_manifest.json").read_text())
-for item in manifest["files"]:
-    path = Path(item["path"])
+root = Path("code/data/holdout_1000")
+source = json.loads((root / "source_manifest.json").read_text())
+for item in source["files"]:
+    path = root / item["path"]
     data = path.read_bytes()
-    assert len(data) == item["bytes"], item["path"]
-    assert hashlib.sha256(data).hexdigest() == item["sha256"], item["path"]
-print("holdout package integrity: PASS")
+    assert len(data) == item["bytes"], f"size mismatch: {item['path']}"
+    assert hashlib.sha256(data).hexdigest() == item["sha256"], f"sha256 mismatch: {item['path']}"
+
+package = json.loads((root / "package_manifest.json").read_text())
+for item in package["files"]:
+    path = root / item["path"]
+    data = path.read_bytes()
+    assert len(data) == item["bytes"], f"package size mismatch: {item['path']}"
+    assert hashlib.sha256(data).hexdigest() == item["sha256"], f"package sha256 mismatch: {item['path']}"
+
+selected = [json.loads(line) for line in (root / "normalized/block_contexts.jsonl").read_text().splitlines()]
+reserve = [json.loads(line) for line in (root / "reserve/block_contexts.jsonl").read_text().splitlines()]
+assert len(selected) == 1000 and len(reserve) == 200
+assert all(row["receipt_count"] == row["transaction_count"] and not row["receipt_failures"] for row in selected + reserve)
+print(f"source files: {len(source['files'])}; selected: {len(selected)}; reserve: {len(reserve)}; integrity: PASS")
 PY
 ```
 
-For source verification, compare each source-manifest entry against the
-original received package. Do not substitute the package manifest for source
-verification: it describes the selected/reserve split, while
-`source_manifest.json` describes the original 1,200-context source.
+The source manifest verifies the unchanged raw block/receipt files and the
+original 1,200-row normalized file. The package manifest verifies the selected
+and reserve split. The selected JSONL is compactly reserialized, so its bytes
+are expected to differ from the original source JSONL; do not compare that
+split file directly to the source JSONL digest.

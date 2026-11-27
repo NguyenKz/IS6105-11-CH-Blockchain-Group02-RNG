@@ -16,6 +16,13 @@ contexts và 2.400 observations. Manifest và schema validation output nằm tro
 `data/manifests/` và thư mục dataset. Kết quả là controlled local replay trên
 synthetic adapter, không phải bằng chứng historical attack.
 
+Holdout input gồm 1.000 selected contexts và 200 reserve contexts tại
+`data/holdout_1000/`; đây là source evidence (`OBSERVED`), chưa phải replay
+results. Xem [holdout README](data/holdout_1000/README.md) và chạy
+`python3 scripts/replay/verify_holdout_package.py` từ thư mục này để kiểm tra
+raw logs/checksum/split. Runner hiện tại chỉ nhận tối đa 100 context; holdout
+confirmatory replay chưa chạy.
+
 ## Chạy validation
 
 ```bash
