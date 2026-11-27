@@ -125,7 +125,7 @@ Transaction fee lấy từ local receipt và được gắn nhãn `REPLAYED`. Bi
 | E0/Baseline | Kiểm tra pipeline, evidence và safe reference. | 100 contexts, `VERY_SIMPLE_RULES`, 2.400 rows pilot/pre-validation. |
 | E1/Public-informed synthetic | Đo capability trên hai rule families. | 100 contexts, 2.400 observations, hoàn thành. |
 | E2/Economic sensitivity | Tính break-even theo cost models. | Được tính từ E1; bid/opportunity cost là modeled. |
-| E3/Confirmatory holdout | Replicate trên 1.000 holdout contexts. | Chưa chạy, không đưa kết quả vào kết luận. |
+| E3/Confirmatory holdout | Replicate trên 1.000 holdout contexts. | Đã nhận và kiểm tra context/raw evidence đầu vào; replay chưa chạy, không đưa kết quả vào kết luận. |
 | E4/Participant robustness | So sánh 2/5/10 participants. | Chưa chạy, không đưa kết quả vào kết luận. |
 
 # 4. Verified Experimental Results
@@ -196,7 +196,7 @@ Kết quả phân biệt hai điều thường bị trộn lẫn: capability có
 3. `BUILDER_RECEIVED` là assumption của threat model, không phải private order flow trên mainnet.
 4. Selective inclusion chưa có đánh giá liveness đầy đủ trong batch này.
 5. Các số break-even dùng point estimate và cost assumptions; không phải observed prize, bid hay historical profit.
-6. Confirmatory holdout 1.000 contexts và participant robustness 2/5/10 chưa chạy trong workspace, nên không được trình bày như kết quả.
+6. Bộ context holdout đã được bổ sung: 1.000 context selected và 200 reserve. Đây là dữ liệu nguồn `OBSERVED`, không phải kết quả replay; confirmatory replay và participant robustness 2/5/10 chưa chạy, nên không được trình bày như kết quả.
 7. Slide deck và speaker script không có trong artifact hiện tại; bản ZIP ghi rõ trạng thái này thay vì tạo file giả.
 8. Không đưa API key, private RPC URL, credential hoặc private order flow vào package.
 
@@ -241,7 +241,7 @@ Mainnet chỉ được đọc. Replay chạy local/forked chain. Khi cần crawl
 | Tuần 7–8 | Public-informed synthetic replay và evidence | Hoàn thành |
 | Tuần 9–10 | Paired analysis, uncertainty, cost sensitivity | Hoàn thành cho batch 100 contexts |
 | Tuần 11–12 | Báo cáo, artifact package, presentation | Bản nộp này hoàn thành; slide deck chưa có |
-| Sau giữa kỳ | Confirmatory holdout/participant robustness nếu được phê duyệt | Chưa chạy |
+| Sau giữa kỳ | Nhận/kiểm tra holdout contexts; confirmatory replay và participant robustness | Input holdout đã kiểm tra và đóng gói riêng; replay và robustness chưa chạy |
 
 # References
 

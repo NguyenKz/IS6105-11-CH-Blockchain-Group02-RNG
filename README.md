@@ -24,9 +24,11 @@ quả là controlled local replay trên synthetic adapter. Đây không phải b
 chứng một actor lịch sử trên BSC đã tấn công, không ước lượng prevalence trên
 toàn BSC và không chứng minh profitability thực tế.
 
-Confirmatory holdout 1.000 contexts, các run participant robustness 2/5/10,
-slide deck và speaker script không được đưa vào vì các artifact đó không có
-trong workspace đã kiểm chứng.
+Holdout input hiện đã được bổ sung và kiểm tra: 1.000 context selected cùng 200
+context dự phòng. Đây là source context/raw evidence (`OBSERVED`), không phải
+replay results; confirmatory replay và participant robustness 2/5/10 chưa chạy.
+Xem [holdout package](code/data/holdout_1000/README.md) để biết integrity,
+phân tách mẫu và giới hạn.
 
 ## Kế hoạch nghiên cứu theo từng bước
 

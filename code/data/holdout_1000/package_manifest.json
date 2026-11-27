@@ -1,0 +1,40 @@
+{
+  "chain_id": 56,
+  "files": [
+    {
+      "bytes": 448496,
+      "path": "source_manifest.json",
+      "sha256": "b95946a2ba7d7e7030047c9d39cf46cd145dcb567121a3f491efda32942720e4"
+    },
+    {
+      "bytes": 5954758,
+      "path": "normalized/block_contexts.jsonl",
+      "sha256": "d969df1d477214c57bca99d21213d38be65d20307da460d924b32555a01d890f"
+    },
+    {
+      "bytes": 1230383,
+      "path": "reserve/block_contexts.jsonl",
+      "sha256": "fb1bfb4be06d7483cecf19b1a68dcec5512f37a5cbd0103520af401b29a7f0f6"
+    }
+  ],
+  "package_status": "OBSERVED_CONTEXTS_ONLY_NOT_REPLAYED",
+  "pilot_block_hash_overlap_count": 0,
+  "receipt_failures": 0,
+  "reserve_count": 200,
+  "reserve_rank_range": [
+    1001,
+    1200
+  ],
+  "reserve_receipt_count": 16439,
+  "reserve_transaction_count": 16439,
+  "schema_version": "1.0",
+  "seed": "6105",
+  "selected_count": 1000,
+  "selected_rank_range": [
+    1,
+    1000
+  ],
+  "selected_receipt_count": 79355,
+  "selected_transaction_count": 79355,
+  "source_sampling_batch_id": "STEP11B_CONFIRMATORY_HOLDOUT"
+}
