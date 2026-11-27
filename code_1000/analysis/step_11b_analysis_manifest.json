@@ -1,0 +1,74 @@
+{
+  "analysis": "STEP_11B_CONFIRMATORY_ROBUSTNESS",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 6105,
+  "dependency_versions": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "input_hashes": {
+    "confirm_manifest": "47d928d4575f8db97c1d985b34c4ed71857c0a98f2afb7608745b5744a65d846",
+    "confirm_observations": "a94fd802f6e989750b97e60030108c04cf72a0481517b93728fed4eb150b5e08",
+    "robust_invariants": "fd2111b53d5a964fcd63d1d530c5f5fca81a1086b73cedf75f24ad4450e4788b",
+    "robust_manifest": "85bd1c6f56f9bcf88964015df22117dcfbcb24f7c3053b0ed5b8aed27a24aa5b",
+    "robust_observations": "13a34da13f4757d85a94b5facd92802386948bb6735ebeb7e49a73d2e8832848"
+  },
+  "output_sha256": {
+    "reports/figures/step_11b_01_confirmatory_delta_ci.png": "0ba0f83cf453a80608c39eb6868fe2bc329183d94dcb89d4dc3531248980fddb",
+    "reports/figures/step_11b_02_block_strata.png": "0b0d78f524bddad78e4e00dcc90d1b71144e61901986ac276f971145d84e1e91",
+    "reports/figures/step_11b_03_participant_counts.png": "2bdc9dfd0b306d7c02306c12d4d3542c4f50d17ea9bde2bc174b4639088f6806",
+    "reports/figures/step_11b_04_economic_sensitivity.png": "4c5e8ee41530e8553096fc370d0d19ecd9f56aea223b1e5713f52a996028d176",
+    "reports/step_11b_results.md": "1b41ba6b5b4cad8140e3d8edded3e3f88fcf3c248dc2068ba89ca6ce54259112",
+    "reports/tables/audit": "3b5524783bcf1ea1644dc8e2a4b45ac6d87600e391a8e68bd856002cd884302f",
+    "reports/tables/confirm_summary": "3e3f97abe23369bfc73c649f0a97e54f54d48dc015dcb078869414cb45948cd9",
+    "reports/tables/coverage": "7f25a7fca3fccf302f52dd1c26109e1d9485b527805dc6548899292fb5330183",
+    "reports/tables/economics_confirm": "27b5ecfc45f46b81322723f16c0c93861287b4982a8cf11c236dce211ed96c00",
+    "reports/tables/economics_robust": "86d88253b6e34329dfc44a1ef56aee2f7ec5e0632b0e513f3cb61c218781b48a",
+    "reports/tables/legacy_vs_best_response": "048c5a11c5267ef92437c8a29e8486f085d5d82c8b63bc49d62b973bb5e65546",
+    "reports/tables/randomization": "fab50a9b4fea79963cf6a5075f82ff23aa948d8874904b1c4b3c331aa745d4e5",
+    "reports/tables/robust_summary": "663075adec63c8197103cddf8b5f660167caa2ce558bc743c50f83997baa9987",
+    "reports/tables/safe_reference_confirm": "4e371cab9b3f7ccc5e7356c8e8a0fafa6248d0f064ca6883b40c182c1ae4f517",
+    "reports/tables/safe_reference_robust": "93738d192e7a659690ac92304d045adf044da0c48be6e86dd15a9571eef8368d",
+    "reports/tables/strata_confirm": "4af8a76120a72f865a628a0f153b94d62ad4ed6606b17ccdd49d67d8b3973a18",
+    "reports/tables/strata_robust": "0be962b479f32ad44292c858e154eb6826af27eebe54d1a97004bdcff438ac0c"
+  },
+  "outputs": {
+    "figures": [
+      "reports/figures/step_11b_01_confirmatory_delta_ci.png",
+      "reports/figures/step_11b_02_block_strata.png",
+      "reports/figures/step_11b_03_participant_counts.png",
+      "reports/figures/step_11b_04_economic_sensitivity.png"
+    ],
+    "reports": [
+      "reports/step_11b_results.md"
+    ],
+    "tables": [
+      "reports/tables/step_11b_input_audit.csv",
+      "reports/tables/step_11b_coverage.csv",
+      "reports/tables/step_11b_confirmatory_summary.csv",
+      "reports/tables/step_11b_participant_summary.csv",
+      "reports/tables/step_11b_randomization_test.csv",
+      "reports/tables/step_11b_block_strata_confirmatory.csv",
+      "reports/tables/step_11b_block_strata_robustness.csv",
+      "reports/tables/step_11b_legacy_vs_best_response.csv",
+      "reports/tables/step_11b_economic_sensitivity_confirmatory.csv",
+      "reports/tables/step_11b_economic_sensitivity_robustness.csv",
+      "reports/tables/step_11b_safe_reference_confirmatory.csv",
+      "reports/tables/step_11b_safe_reference_robustness.csv"
+    ]
+  },
+  "primary_comparison": {
+    "capability": "BUILDER_REORDER",
+    "family_id": "FOMO3D_PUBLIC_CONTEXT_HASH_MODULO"
+  },
+  "python_version": "3.10.12",
+  "randomization_resamples": 10000,
+  "randomization_seed": 6105,
+  "row_counts": {
+    "confirm_observations": 24000,
+    "robust_invariants": 3600,
+    "robust_observations": 14400
+  },
+  "strata_count": 10
+}

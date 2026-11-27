@@ -25,10 +25,17 @@ chứng một actor lịch sử trên BSC đã tấn công, không ước lượ
 toàn BSC và không chứng minh profitability thực tế.
 
 Holdout input hiện có 1.000 selected contexts và 200 contexts dự phòng. Đây là
-source context/raw evidence (`OBSERVED`), không phải replay results;
-confirmatory replay và participant robustness 2/5/10 chưa chạy. Xem
-[holdout package](code/data/holdout_1000/README.md) để kiểm tra integrity và
-phân tách mẫu.
+source context/raw evidence (`OBSERVED`), không phải replay results; xem
+[holdout package](code/data/holdout_1000/README.md).
+
+Nhánh `enhance/crawl` của repo nghiên cứu có bổ sung Step 11B code, analysis,
+bảng và báo cáo cho holdout 1.000 context. Các artifact được lưu riêng tại
+[`code_1000/`](code_1000/). Báo cáo nhánh ghi `delta_p_win = -0.002`,
+95% CI `[-0.062, 0.060]`, p=`0.9746` cho Fomo3D-inspired builder reorder.
+Lưu ý: raw replay observations/manifests của confirmatory và robustness batch
+không nằm trong nhánh đó; đây là kết quả được báo cáo nhưng chưa tái lập độc
+lập từ raw logs trong report repo. Không thay thế hoặc gộp với kết quả batch
+100-context hiện có.
 
 ## Kế hoạch nghiên cứu theo từng bước
 

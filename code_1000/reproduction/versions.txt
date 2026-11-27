@@ -1,0 +1,13 @@
+# Toolchain versions for Step 11B/12 artifacts
+# Captured from `docker compose run --rm topic1` on 2026-10-24.
+python=3.10.12
+forge=1.5.1-stable
+anvil=1.5.1-stable
+cast=1.5.1-stable
+numpy=2.2.6
+pandas=2.3.3
+matplotlib=3.10.9
+jsonschema=4.26.0
+nbformat=5.11.1
+# analysis/requirements.txt pins the full Python set
+# Docker Compose service: topic1 (see docker-compose.yml)
