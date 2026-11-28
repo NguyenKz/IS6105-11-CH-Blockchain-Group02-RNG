@@ -24,9 +24,10 @@ quả là controlled local replay trên synthetic adapter. Đây không phải b
 chứng một actor lịch sử trên BSC đã tấn công, không ước lượng prevalence trên
 toàn BSC và không chứng minh profitability thực tế.
 
-Holdout input hiện có 1.000 selected contexts và 200 contexts dự phòng. Đây là
-source context/raw evidence (`OBSERVED`), không phải replay results; xem
-[holdout package](code/data/holdout_1000/README.md).
+Holdout input hiện có 1.000 selected contexts và 200 contexts dự phòng, kèm
+raw block/receipt evidence đủ trong `code/data/holdout_1000/raw/` (Git LFS) và
+bản nén `raw.zip`. Đây là source context/raw evidence (`OBSERVED`), không phải
+replay results; xem [holdout package](code/data/holdout_1000/README.md).
 
 Nhánh `enhance/crawl` của repo nghiên cứu có bổ sung Step 11B code, analysis,
 bảng và báo cáo cho holdout 1.000 context. Các artifact được lưu riêng tại

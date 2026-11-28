@@ -1,1 +1,2 @@
 code/data/holdout_1000/raw/** filter=lfs diff=lfs merge=lfs -text
+code/data/holdout_1000/raw.zip filter=lfs diff=lfs merge=lfs -text

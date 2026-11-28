@@ -26,6 +26,16 @@ receipt counts and no receipt failures. The selected sample has 1,000
 contexts and 79,355 transactions/receipts. The reserve has 200 contexts and
 16,439 transactions/receipts.
 
+## Raw evidence layout
+
+- `raw/blocks/` and `raw/receipts/`: 1,260 block files and 1,260 receipt files
+  tracked with Git LFS. This covers the 1,000 selected contexts, 200 reserve
+  contexts, and 60 additional crawl-companion files listed in
+  `source_manifest.json`.
+- `raw.zip`: portable archive of the same `raw/` tree for offline handoff.
+  Contents match the extracted LFS files and pass
+  `verify_holdout_package.py`.
+
 ## Replay status
 
 The existing midterm report's 100-context results remain unchanged. The
@@ -44,6 +54,8 @@ execution is performed and validated.
   confirmatory sample.
 - `package_manifest.json`: file sizes, SHA-256 digests, counts, and source
   provenance for this split package.
+- `raw/`: extracted OBSERVED block and receipt JSON evidence (Git LFS).
+- `raw.zip`: compressed copy of `raw/` for portable transfer.
 
 ## Verify package integrity
 
@@ -51,6 +63,12 @@ From the repository root, run:
 
 ```bash
 python3 code/scripts/replay/verify_holdout_package.py
+```
+
+If you only received `raw.zip`, extract it into this directory first:
+
+```bash
+unzip -o code/data/holdout_1000/raw.zip -d code/data/holdout_1000
 ```
 
 The verifier checks raw-file sizes and SHA-256 against `source_manifest.json`,
