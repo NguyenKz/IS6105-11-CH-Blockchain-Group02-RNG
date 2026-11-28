@@ -24,19 +24,17 @@ quả là controlled local replay trên synthetic adapter. Đây không phải b
 chứng một actor lịch sử trên BSC đã tấn công, không ước lượng prevalence trên
 toàn BSC và không chứng minh profitability thực tế.
 
-Holdout input hiện có 1.000 selected contexts và 200 contexts dự phòng, kèm
-raw block/receipt evidence đủ trong `code/data/holdout_1000/raw/` (Git LFS) và
-bản nén `raw.zip`. Đây là source context/raw evidence (`OBSERVED`), không phải
-replay results; xem [holdout package](code/data/holdout_1000/README.md).
+Holdout input hiện có 1.000 selected contexts và 200 contexts dự phòng. Raw
+block/receipt evidence nằm tại
+[`code/data/holdout_1000/raw.zip`](code/data/holdout_1000/raw.zip) (Git LFS,
+~90 MB) và bản giải nén [`raw/`](code/data/holdout_1000/raw/). Đây là source
+context/raw evidence (`OBSERVED`), không phải replay results; xem
+[holdout package](code/data/holdout_1000/README.md).
 
-Nhánh `enhance/crawl` của repo nghiên cứu có bổ sung Step 11B code, analysis,
-bảng và báo cáo cho holdout 1.000 context. Các artifact được lưu riêng tại
-[`code_1000/`](code_1000/). Báo cáo nhánh ghi `delta_p_win = -0.002`,
-95% CI `[-0.062, 0.060]`, p=`0.9746` cho Fomo3D-inspired builder reorder.
-Lưu ý: raw replay observations/manifests của confirmatory và robustness batch
-không nằm trong nhánh đó; đây là kết quả được báo cáo nhưng chưa tái lập độc
-lập từ raw logs trong report repo. Không thay thế hoặc gộp với kết quả batch
-100-context hiện có.
+[`code_1000/`](code_1000/) giữ riêng Step 11B code/analysis/bảng đã báo cáo
+cho holdout 1.000 context. Raw replay observations của confirmatory và
+robustness batch không có trong repo này; không thay thế hoặc gộp với kết quả
+batch 100-context đã kiểm chứng.
 
 ## Kế hoạch nghiên cứu theo từng bước
 
